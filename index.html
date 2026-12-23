@@ -305,7 +305,7 @@
     /* 快速導覽 */
     .quick-nav {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 24px;
     }
@@ -637,6 +637,153 @@
       margin-bottom: 4px;
     }
 
+    /* 公共基金專區與自動試算機 */
+    .fund-box {
+      background: #fdfbf2;
+      border: 3px solid #b57a00;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .fund-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .fund-case {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .fund-case.must {
+      border-color: var(--accent);
+      background: #fff7f4;
+    }
+
+    .fund-case.exempt {
+      border-color: var(--primary);
+      background: #f3fbf7;
+    }
+
+    .fund-case strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .fund-case.must strong { color: var(--accent); }
+    .fund-case.exempt strong { color: var(--primary-dark); }
+
+    .calc-panel {
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .calc-panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+    }
+
+    .calc-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .calc-input-row input {
+      flex: 1 1 180px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 12px 14px;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      background: #fffdf8;
+      color: var(--text-main);
+    }
+
+    .calc-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .preset-btn:active,
+    .preset-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .calc-result {
+      background: var(--bg-highlight);
+      border: 2px solid #d49419;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .calc-total {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #8f290a;
+      margin-bottom: 6px;
+    }
+
+    .calc-breakdown {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin: 0;
+      padding-left: 1.3em;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .rate-table th {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
     /* 5 大退件地雷 */
     .danger-box {
       background: #fff4f2;
@@ -890,6 +1037,7 @@
       .kpi-grid,
       .project-grid,
       .fire-grid,
+      .fund-compare,
       .checklist-grid,
       .contact-grid {
         grid-template-columns: 1fr;
@@ -897,10 +1045,6 @@
 
       .quick-nav {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .quick-nav .nav-card-link:last-child {
-        grid-column: 1 / -1;
       }
 
       .step-card {
@@ -962,7 +1106,8 @@
       .contact-card,
       .checklist-card,
       .danger-box,
-      .fire-box {
+      .fire-box,
+      .fund-box {
         box-shadow: none;
         break-inside: avoid;
         border: 2px solid #444444;
@@ -1013,8 +1158,8 @@
         </div>
         <div class="kpi-box warn">
           <div class="kpi-label">🔥 最關鍵卡關點</div>
-          <div class="kpi-value">簡易消防 ＆ 電梯許可</div>
-          <div class="kpi-sub">這兩張沒拿到，工務局不發使照</div>
+          <div class="kpi-value">簡易消防・電梯・公共基金</div>
+          <div class="kpi-sub">消防/電梯證明＋公庫繳款證明缺一不可</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">🏛️ 歸仁區主管窗口</div>
@@ -1050,10 +1195,11 @@
     <!-- 快速跳轉 -->
     <nav class="quick-nav" aria-label="快速跳轉">
       <a class="nav-card-link" href="#steps">📋 6 步驟控管</a>
+      <a class="nav-card-link" href="#fund-info">💰 公共基金試算</a>
       <a class="nav-card-link" href="#fire-info">🧯 簡易消防</a>
-      <a class="nav-card-link" href="#dangers">🚨 5 大地雷</a>
+      <a class="nav-card-link" href="#dangers">🚨 6 大地雷</a>
       <a class="nav-card-link" href="#checklist">✅ 收件清單</a>
-      <a class="nav-card-link" href="#contacts">📞 歸仁電話簿（點撥）</a>
+      <a class="nav-card-link" href="#contacts">📞 歸仁電話簿</a>
     </nav>
 
     <!-- 流程 6 大步驟 -->
@@ -1228,13 +1374,14 @@
       </div>
       <div class="step-summary">重點：建築師把全套資料送到安平「永華市政中心」，工務局來現場核對過關就發照！</div>
       <ul class="step-list">
-        <li><strong>正式掛號送件：</strong>建築師備齊申請書、竣工圖、光碟、自主檢查表與門牌／消防／電梯／管線證明，送<strong>臺南市工務局建管科（永華中心）</strong>。</li>
+        <li><strong>繳交「公寓大廈公共基金」至市府公庫：</strong>只要是多戶銷售華廈（屬公寓大廈），起造人<strong>必須先按建照「工程造價」比例把公共基金繳入市府公庫代收</strong>，拿到「繳款證明」附在申請書裡，沒繳就無法領照！（詳見下方 <a href="#fund-info" style="color: var(--accent); font-weight: 800;">💰 公共基金試算機</a>；若整棟為單一產權不分成多戶則免附）。</li>
+        <li><strong>正式掛號送件：</strong>建築師備齊申請書、竣工圖、光碟、自主檢查表、公庫繳款證明與門牌／消防／電梯／管線證明，送<strong>臺南市工務局建管科（永華中心）</strong>。</li>
         <li><strong>書面審查：</strong>一般約 8 天，6 樓華廈（供公眾使用建築物）約 20 天，不含補件與會辦天數。</li>
         <li><strong>現場竣工會勘：</strong>承辦員到歸仁現場核對尺寸、樓高、停車位、防火通道、景觀及周邊環境。</li>
         <li><strong>繳費領證：</strong>現場合格後繳規費，正式核發<strong>「建築物使用執照」</strong>正本與核定竣工圖！</li>
       </ul>
       <div class="boss-watch">
-        <strong>💼 老闆盯重點：</strong>會勘當天請<strong>工地主任與建築師人員提早半小時到現場</strong>，機房、電梯、頂樓鑰匙備齊，最容易一次過關。
+        <strong>💼 老闆盯重點：</strong>① 請財務<strong>提前備妥「公共基金」現金（通常數十萬元起）</strong>繳公庫，別拖到領照前才臨時調款！② 會勘當天請<strong>工地主任與建築師人員提早半小時到現場</strong>，機房、電梯、頂樓鑰匙備齊。
       </div>
     </article>
 
@@ -1262,11 +1409,69 @@
         <li><strong>建物保存登記（辦權狀）：</strong>代書持使照與竣工平面圖向<strong>歸仁地政事務所</strong>（中正南路一段1203號）辦理測量與登記。</li>
         <li><strong>申請永久水電：</strong>憑使照向台電、台水把工地臨時水電轉成住家正式水電。</li>
         <li><strong>申報房屋稅籍：</strong>向臺南市財稅局申報設籍。</li>
+        <li><strong>公共基金後續撥付社區：</strong>等日後住戶成立管委會並完成公設點交、向工務局報備後，當初繳在市府公庫的那筆公共基金，會由市府直接撥入社區專戶。</li>
       </ul>
       <div class="boss-watch">
         <strong>💼 交屋貼心提醒（避免客訴）：</strong>點交給業主或管委會時，建議書面告知：<strong>6 樓華廈以後須「每年 1 次消防申報」＋「每 4 年 1 次建築公安申報」</strong>，並把消防證明、電梯證、竣工圖點交留存。
       </div>
     </article>
+
+    <!-- 必備現金關卡：公寓大廈公共基金 ＋ 自動試算機 -->
+    <h2 class="section-title" id="fund-info">💰 必備文件：公寓大廈「公共基金」公庫繳款證明</h2>
+    <div class="fund-box">
+      <p style="margin-top: 0;">
+        依據<strong>《公寓大廈管理條例》第 18 條</strong>、<strong>施行細則第 5 條</strong>及<strong>《臺南市政府工務局核發建築物使用執照執行要點》第 3 點第 14 款</strong>：只要這棟 6 樓華廈屬於公寓大廈，起造人申請使用執照時，<strong>依法必須先將公共基金繳交市府公庫代收並檢附證明，沒繳就不能領照！</strong>
+      </p>
+
+      <div class="fund-compare">
+        <div class="fund-case must">
+          <strong>📌 需要繳納（絕大多數 6 樓華廈）</strong>
+          規劃為<strong>多戶銷售</strong>（有專有部分與共用部分，即屬公寓大廈）→ 請領使照時<strong>必須先繳納並附上公庫代收證明</strong>。
+        </div>
+        <div class="fund-case exempt">
+          <strong>⭕ 免予繳納（極少數例外）</strong>
+          整棟 6 樓為<strong>單一產權</strong>（單一地主或單一公司自住、企業總部或整棟出租，完全沒有分戶產權）→ 免提列公共基金。
+        </div>
+      </div>
+
+      <!-- 老闆專用自動試算機 -->
+      <div class="calc-panel">
+        <h3>🧮 老闆一鍵試算：這案要準備多少「公共基金」？</h3>
+        <p style="margin: 0 0 8px; font-size: 0.92rem; color: var(--text-muted);">
+          看<strong>建造執照上面印的「工程造價」</strong>（單位：萬元），點常用金額或直接輸入數字：
+        </p>
+        <div class="calc-presets">
+          <button type="button" class="preset-btn" onclick="setFundCost(1500)">1,500 萬</button>
+          <button type="button" class="preset-btn" onclick="setFundCost(2500)">2,500 萬</button>
+          <button type="button" class="preset-btn" onclick="setFundCost(4000)">4,000 萬</button>
+          <button type="button" class="preset-btn" onclick="setFundCost(6000)">6,000 萬</button>
+        </div>
+        <div class="calc-input-row">
+          <label for="fundCostInput" style="font-weight: 800;">建照工程造價：</label>
+          <input type="number" id="fundCostInput" min="0" step="10" value="2500" oninput="calcPublicFund()" />
+          <span style="font-weight: 800;">萬元</span>
+        </div>
+        <div class="calc-result" aria-live="polite">
+          <div class="calc-total" id="fundTotalText">應提列金額：425,000 元（約 42.5 萬元）</div>
+          <ul class="calc-breakdown" id="fundBreakdown"></ul>
+        </div>
+      </div>
+
+      <table class="rate-table" aria-label="公共基金分段累進提列比例">
+        <thead>
+          <tr>
+            <th>建造執照「工程造價」區間（分段累進）</th>
+            <th>提列比例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1,000 萬元以下部分</td><td><strong>2%</strong>（千分之 20）</td></tr>
+          <tr><td>逾 1,000 萬元 ～ 1 億元部分</td><td><strong>1.5%</strong>（千分之 15）</td></tr>
+          <tr><td>逾 1 億元 ～ 10 億元部分</td><td><strong>0.5%</strong>（千分之 5）</td></tr>
+          <tr><td>逾 10 億元以上部分</td><td><strong>0.3%</strong>（千分之 3）</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <!-- 簡易消防 6 項必檢 -->
     <h2 class="section-title" id="fire-info">🧯 6 樓華廈「簡易消防」現場必檢 6 項</h2>
@@ -1284,13 +1489,14 @@
       </div>
     </div>
 
-    <!-- 5 大退件地雷 -->
-    <h2 class="section-title" id="dangers">🚨 老闆最怕的「5 大退件地雷」</h2>
+    <!-- 6 大退件地雷 -->
+    <h2 class="section-title" id="dangers">🚨 老闆最怕的「6 大退件／卡關地雷」</h2>
     <div class="danger-box">
-      <p style="margin: 0; font-weight: 800; color: #b71c1c;">這 5 件事最常讓使照多拖 1 個月以上，直接交代現場避開：</p>
+      <p style="margin: 0; font-weight: 800; color: #b71c1c;">這 6 件事最常讓使照多拖 1 個月以上，直接交代現場與行政避開：</p>
       <ol class="danger-list">
         <li><strong>還沒拿使照就先做二工／違建：</strong>陽台外推、頂樓加蓋、擅改隔間，拍照比對圖面直接退件。</li>
         <li><strong>消防局來之前，工地雜物沒清：</strong>梯間放磁磚工具、防火門拿磚塊卡住，消防查驗直接開缺失。</li>
+        <li><strong>忘記提早準備並繳納「公共基金」：</strong>多戶華廈沒先將公共基金繳入市府公庫、沒附代收證明，依法絕對不發使照！</li>
         <li><strong>門口水溝或道路壓壞沒修：</strong>鄰居檢舉或會勘看到路面破損、泥沙堵水溝，一定要求先修好。</li>
         <li><strong>沒同步報驗消防與電梯：</strong>等全完工才排消防師和電梯協會，光等排程就浪費 3 週。</li>
         <li><strong>報告漏章或少附件：</strong>空污費未結清、氯離子／抗壓報告缺漏、大小章漏蓋，送件後一直補件。</li>
@@ -1312,6 +1518,7 @@
 
       <div class="checklist-card">
         <h3>📐 建築師／起造人要備妥的</h3>
+        <label class="check-item"><input type="checkbox" data-chk="a0" /><span><strong>公寓大廈公共基金繳交市府公庫代收證明</strong>（多戶華廈強制必備；整棟單一產權免附）</span></label>
         <label class="check-item"><input type="checkbox" data-chk="a1" /><span>原核准「建造執照」正本與副本圖說</span></label>
         <label class="check-item"><input type="checkbox" data-chk="a2" /><span>歸仁戶政核發「門牌編訂證明書」正本</span></label>
         <label class="check-item"><input type="checkbox" data-chk="a3" /><span>使用執照申請書、審查表、自主檢查表</span></label>
@@ -1671,7 +1878,7 @@
       isSpeakingAll = true;
       updateSpeakButtons(true);
 
-      var fullScript = '臺南市歸仁區 6 樓華廈簡易消防使用執照控管簡表。預估總時間約一個半月到三個月，最關鍵是簡易消防查驗與電梯許可，歸仁區請送安平永華市政中心工務局。提醒老闆，第二關編門牌、第三關消防報驗、第四關電梯和管線可以同時進行最省時間。';
+      var fullScript = '臺南市歸仁區 6 樓華廈簡易消防使用執照控管簡表。預估總時間約一個半月到三個月，最關鍵是簡易消防查驗、電梯許可，以及多戶華廈依法必繳的公寓大廈公共基金公庫繳款證明，歸仁區請送安平永華市政中心工務局。提醒老闆，第二關編門牌、第三關消防報驗、第四關電梯和管線可以同時進行最省時間。';
       for (var i = 1; i <= TOTAL_STEPS; i++) {
         fullScript += getStepText(i) + '。';
       }
@@ -1679,6 +1886,54 @@
         isSpeakingAll = false;
         updateSpeakButtons(false);
       });
+    }
+
+    // === 7. 公寓大廈公共基金分段累進試算機（施行細則第5條） ===
+    function setFundCost(wan) {
+      var input = document.getElementById('fundCostInput');
+      if (input) {
+        input.value = wan;
+        calcPublicFund();
+      }
+    }
+
+    function calcPublicFund() {
+      var input = document.getElementById('fundCostInput');
+      var totalEl = document.getElementById('fundTotalText');
+      var listEl = document.getElementById('fundBreakdown');
+      if (!input || !totalEl || !listEl) return;
+
+      var costWan = parseFloat(input.value);
+      if (isNaN(costWan) || costWan <= 0) {
+        totalEl.textContent = '請輸入大於 0 的建照工程造價（萬元）';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      var costYuan = costWan * 10000;
+      var tiers = [
+        { max: 10000000, rate: 0.02, label: '1,000 萬元以下（2%）' },
+        { max: 100000000, rate: 0.015, label: '逾 1,000 萬～1 億元（1.5%）' },
+        { max: 1000000000, rate: 0.005, label: '逾 1 億～10 億元（0.5%）' },
+        { max: Infinity, rate: 0.003, label: '逾 10 億元以上（0.3%）' }
+      ];
+
+      var prev = 0;
+      var total = 0;
+      var parts = [];
+
+      for (var i = 0; i < tiers.length; i++) {
+        if (costYuan <= prev) break;
+        var span = Math.min(costYuan, tiers[i].max) - prev;
+        var sub = Math.round(span * tiers[i].rate);
+        total += sub;
+        parts.push('<li>' + tiers[i].label + '：' + (span / 10000).toLocaleString('zh-TW') + ' 萬元 × ' + (tiers[i].rate * 100) + '% ＝ <strong>' + sub.toLocaleString('zh-TW') + ' 元</strong></li>');
+        prev = tiers[i].max;
+      }
+
+      var totalWan = (total / 10000).toLocaleString('zh-TW', { maximumFractionDigits: 2 });
+      totalEl.textContent = '應繳公共基金：' + total.toLocaleString('zh-TW') + ' 元（約 ' + totalWan + ' 萬元）';
+      listEl.innerHTML = parts.join('');
     }
 
     // === 初始化 ===
@@ -1689,6 +1944,7 @@
       initProjectFields();
       renderStepProgress();
       renderChecklist();
+      calcPublicFund();
     })();
   </script>
 </body>
