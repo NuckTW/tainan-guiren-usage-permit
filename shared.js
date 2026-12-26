@@ -1,120 +1,127 @@
 /* ==========================================================
-   共用資料與互動邏輯（介面一：流程圖海報版 ＆ 介面二：進度控管版同步）
+   建商專用｜臺南歸仁區 6 樓華廈（簡易消防）使照申請精簡資料
+   現況起點：結構外觀完成・室內公設完成・住戶內電箱配線完成
    ========================================================== */
 
 window.GUIREN_STEPS = [
   {
     id: 1,
-    shortTitle: '工地清場復原',
-    fullTitle: '工地收尾清場、復原周邊道路水溝',
-    days: '約 1～2 週',
-    owner: '營造現場',
-    critical: false,
-    parallel: false,
-    brief: '拆鷹架清垃圾、補平門口水溝道路',
-    points: [
-      '拆光外牆鷹架、圍籬、工務所，建築廢棄物全數清運。',
-      '疏通基地排水溝，壓壞門口柏油路、人行道或水溝蓋務必補平復原。',
-      '綠化植栽、停車格畫線、無障礙坡道照圖施作，營造＋建築師先自主檢查。'
-    ],
-    bossNote: '拿照前絕不可先做二工或加蓋，會勘拍到違建直接卡死。'
-  },
-  {
-    id: 2,
+    phase: '階段1・立刻並行',
     shortTitle: '歸仁戶政編門牌',
-    fullTitle: '歸仁戶政事務所申請「門牌初編」',
-    days: '約 3～7 天',
+    fullTitle: '歸仁戶政「門牌初編」（外觀已完成，馬上可辦）',
+    days: '3～7 天',
     owner: '建築師／行政',
     critical: false,
     parallel: true,
-    brief: '領門牌編訂證明書並釘上鐵牌',
+    brief: '外觀已完工，立刻拿「門牌編訂證明書」並釘牌',
     points: [
-      '備妥建照影本、各層平面圖、起造人印章，送歸仁戶政（中正南路一段1205號）。',
-      '領取「門牌編訂證明書」正本交建築師彙整。',
-      '鐵門牌領回立刻釘上大門，方便消防局與工務局會勘找路。'
+      '備妥建照影本、各層平面圖、起造人印章送歸仁戶政（中正南路一段1205號）。',
+      '領取「門牌編訂證明書」正本，門牌鐵牌立刻釘在大門方便後續會勘。'
     ],
-    bossNote: '最簡單最快，主體外觀完工就可先辦，別拖到最後。'
+    bossNote: '外觀已完成，這關最快最無痛，今天就能先送。'
+  },
+  {
+    id: 2,
+    phase: '階段1・立刻並行',
+    shortTitle: '★簡易消防竣工查驗',
+    fullTitle: '★ 簡易消防設備測試 ＆ 消防局查驗（核心關鍵）',
+    days: '約 10 工作天',
+    owner: '消防承商／消防師',
+    critical: true,
+    parallel: true,
+    brief: '公設與配線已就位，快裝測器材報消防局拿合格證明',
+    points: [
+      '公設與電箱已完工：立刻確認滅火器、火警總機＆偵煙器、緊急照明燈、出口/方向標示燈、緩降機、防火門自動閉合全部就位。',
+      '消防設備師測試出報告 → 線上向臺南市消防局報驗 → 歸仁現場實測合格，領「消防竣工查驗合格證明」。'
+    ],
+    bossNote: '沒消防合格證絕對不發使照！查驗前梯間禁堆料、安全門不可用物卡住；消防尾款建議綁合格證放行。'
   },
   {
     id: 3,
-    shortTitle: '簡易消防查驗',
-    fullTitle: '★ 核心關卡：簡易消防報驗 ＆ 消防局查驗',
-    days: '約 10 工作天',
-    owner: '消防承商主導',
+    phase: '階段1・立刻並行',
+    shortTitle: '★電梯報檢拿許可證',
+    fullTitle: '★ 電梯（昇降設備）協會報檢拿使用許可證',
+    days: '約 2～3 週',
+    owner: '電梯廠／營造',
     critical: true,
     parallel: true,
-    brief: '必拿消防竣工查驗合格證明',
+    brief: '通電試車後立刻排檢查協會，免排隊拖工期',
     points: [
-      '消防設備師現場自測滅火器、警報器、緊急照明、標示燈、緩降機並出測試報告。',
-      '透過消防署線上系統向臺南市政府消防局掛號報驗，並配合到歸仁現場實測。',
-      '過關核發「消防竣工查驗合格證明」（沒這張工務局絕不發使照）。'
+      '公設完成且配電就位後，請電梯公司完成試車並向內政部指定檢查機構報驗。',
+      '檢驗合格取得「昇降設備使用許可證」正本交建築師彙整。'
     ],
-    bossNote: '消防尾款建議綁定「拿到消防局合格證明才放款」；查驗前梯間淨空、安全門能自動閉合。'
+    bossNote: '檢查協會常須排隊，電梯只要一通電試車就要立刻催廠商掛號！'
   },
   {
     id: 4,
-    shortTitle: '電梯＋五大管線',
-    fullTitle: '電梯使用許可 ＋ 五大管線 ＋ 環保結構報告',
+    phase: '階段1・立刻並行',
+    shortTitle: '管線・現場收尾・報告',
+    fullTitle: '五大管線查驗 ＋ 外部環境復原 ＋ 環保結構報告',
     days: '約 2～3 週',
-    owner: '營造／電梯廠',
-    critical: true,
+    owner: '營造／水電廠',
+    critical: false,
     parallel: true,
-    brief: '電梯許可證、水電電信污水、空污與試體',
+    brief: '電信/水電/污水查驗、拆清門口補路、空污與試體報告',
     points: [
-      '電梯廠向內政部指定檢查機構報驗，取得「昇降設備使用許可證」。',
-      '完成水、電、電信（NCC 合格或切結）、瓦斯（若有）及污水排水查驗證明。',
-      '備齊空污費繳清證明、廢棄物清理證明、RC 混凝土抗壓及氯離子報告。'
+      '五大管線：台電（內線已配完可推進送審接電）、台水、電信（NCC 合格證明或切結）、污水／雨污分流查驗。',
+      '外部清場：清光圍籬雜物、修補門口壓壞道路與水溝、種好核准植栽、劃好停車格與無障礙設施。',
+      '收齊單據：營建空污費繳清、廢棄物處理證明、RC 混凝土抗壓＆氯離子報告。'
     ],
-    bossNote: '電梯檢查協會常需排隊，電梯一裝完通電就要立刻催廠商報檢！'
+    bossNote: '會勘前嚴禁先做二工、陽台外推或頂樓加蓋，也務必把門口道路水溝補平。'
   },
   {
     id: 5,
-    shortTitle: '繳公共基金＋領使照',
-    fullTitle: '★ 繳公寓大廈公共基金 ＋ 送永華中心領照',
+    phase: '階段2・繳款送件會勘',
+    shortTitle: '★繳公共基金＋送永華領照',
+    fullTitle: '★ 繳公寓大廈公共基金 ＋ 送工務局永華中心會勘領照',
     days: '約 8～20 工作天',
-    owner: '老闆繳款／建築師送件',
+    owner: '建商繳款／建築師送件',
     critical: true,
     parallel: false,
-    brief: '公庫繳款證明＋安平永華中心會勘發照',
+    brief: '先繳公庫基金拿證明 → 送安平永華中心會勘發使照',
     points: [
-      '多戶銷售華廈強制依建照工程造價比例將「公共基金」繳入市府公庫並附證明（單一產權免附）。',
-      '建築師彙整全套證明、竣工圖與光碟送安平「永華市政中心」工務局建管科。',
-      '承辦約日到歸仁現場會勘核對，合格繳交規費後正式核發使用執照。'
+      '繳公共基金：多戶銷售華廈強制依建照「工程造價」比例繳入市府公庫並附代收證明（單一產權免附）。',
+      '建築師彙整全部 12 項文件與竣工圖光碟，送安平「永華市政中心」工務局建管科（歸仁案免跑新營）。',
+      '工務局承辦至歸仁現場會勘核對，合格繳交規費後正式核發「建築物使用執照」。'
     ],
-    bossNote: '財務提早備妥公共基金現金；會勘當天工地主任提早半小時到場，機房與頂樓鑰匙備齊。'
+    bossNote: '財務提早備妥公共基金現金；會勘當天工地主任提早 30 分鐘備齊機房／頂樓鑰匙陪看。'
   },
   {
     id: 6,
-    shortTitle: '轉水電・保存登記',
-    fullTitle: '拿照收尾：轉正式水電、保存登記、交屋',
+    phase: '階段3・領照結案交屋',
+    shortTitle: '保存登記・永久水電・交屋',
+    fullTitle: '領照後收尾：歸仁地政辦權狀、轉正式水電、交屋',
     days: '約 2～4 週',
-    owner: '老闆／代書／營造',
+    owner: '建商／代書／營造',
     critical: false,
     parallel: false,
-    brief: '歸仁地政辦權狀、轉永久水電、交屋提醒',
+    brief: '辦權狀、接永久水電、報稅籍；日後公庫撥還基金給管委會',
     points: [
-      '代書持使照赴歸仁地政（中正南路一段1203號）辦理建物第一次測量與保存登記。',
-      '憑使照向台電、台水轉正式住家水電，並向財稅局申報房屋稅籍。',
-      '日後管委會成立並完成公設點交後，市府公庫會將公共基金全數撥入社區專戶。'
+      '代書持使照赴歸仁地政（中正南路一段1203號）辦建物第一次測量與保存登記（權狀）。',
+      '憑使照向台電、台水申請永久水電，並向財稅局申報房屋稅籍。',
+      '日後社區成立管委會並完成公設點交後，市府公庫即把當初繳的公共基金全數撥入社區專戶。'
     ],
-    bossNote: '交屋書面提醒社區：6 樓華廈以後須「每年消防申報＋每 4 年公安申報」，避免日後糾紛。'
+    bossNote: '交屋時書面提醒買方／管委會：6 樓華廈以後須「每年消防申報＋每 4 年建築公安申報」。'
   }
 ];
 
+/* 精簡 4 大類・12 項必備送件清單（一眼看懂找誰拿） */
 window.GUIREN_CHECKLIST = [
-  { group: 'builder', id: 'c1', text: '消防局核發「消防安全設備竣工查驗合格證明」', critical: true },
-  { group: 'builder', id: 'c2', text: '電梯「昇降設備使用許可證」', critical: true },
-  { group: 'builder', id: 'c3', text: '五大管線查驗文件（水、電、電信、污水／排水）', critical: false },
-  { group: 'builder', id: 'c4', text: '營建空污費繳清證明 ＆ 廢棄物清理證明', critical: false },
-  { group: 'builder', id: 'c5', text: 'RC 混凝土抗壓強度 ＆ 氯離子檢驗報告', critical: false },
-  { group: 'builder', id: 'c6', text: '營造廠大小章、專任工程人員簽章', critical: false },
-  { group: 'arch', id: 'a0', text: '公寓大廈公共基金繳交市府公庫代收證明（多戶華廈必備；單一產權免附）', critical: true },
-  { group: 'arch', id: 'a1', text: '原核准「建造執照」正本與副本圖說', critical: false },
-  { group: 'arch', id: 'a2', text: '歸仁戶政核發「門牌編訂證明書」正本', critical: false },
-  { group: 'arch', id: 'a3', text: '使用執照申請書、審查表、自主檢查表', critical: false },
-  { group: 'arch', id: 'a4', text: '竣工圖說（多份裝訂用印）＋ 電子光碟', critical: false },
-  { group: 'arch', id: 'a5', text: '外觀立面、停車位、梯間及綠化竣工照片', critical: false },
-  { group: 'arch', id: 'a6', text: '起造人（公司／老闆）印章與政府規費', critical: false }
+  { group: 'dev', id: 'd1', text: '公寓大廈公共基金「市府公庫代收繳款證明」（多戶華廈強制；單一產權免附）', critical: true },
+  { group: 'dev', id: 'd2', text: '原核准「建造執照」正本 ＆ 起造人（公司）大小章', critical: false },
+  { group: 'dev', id: 'd3', text: '使用執照規費（證照工本費等）', critical: false },
+
+  { group: 'special', id: 's1', text: '臺南市政府消防局「消防安全設備竣工查驗合格證明」', critical: true },
+  { group: 'special', id: 's2', text: '電梯「昇降設備使用許可證」（內政部指定檢查機構核發）', critical: true },
+
+  { group: 'builder', id: 'b1', text: '五大管線查驗文件（台電、台水、電信 NCC 合格或切結、污水／雨污分流）', critical: false },
+  { group: 'builder', id: 'b2', text: '營建空污費繳清證明 ＆ 營建廢棄物處理證明', critical: false },
+  { group: 'builder', id: 'b3', text: 'RC 混凝土抗壓強度 ＆ 氯離子檢測報告（含鄰損結案證明，如有）', critical: false },
+  { group: 'builder', id: 'b4', text: '營造廠大小章 ＆ 專任工程人員簽章', critical: false },
+
+  { group: 'arch', id: 'a1', text: '歸仁戶政事務所「門牌編訂證明書」正本', critical: false },
+  { group: 'arch', id: 'a2', text: '使用執照申請書、審查表、起／承／監三方自主檢查表', critical: false },
+  { group: 'arch', id: 'a3', text: '建築竣工圖說（多份裝訂用印）、電子光碟 ＆ 全棟竣工照片', critical: false }
 ];
 
 var FONT_ORDER = ['font-normal', 'font-large', 'font-xlarge'];
@@ -147,7 +154,7 @@ function setFontSize(sizeClass) {
   var mLabel = document.getElementById('mFontLabel');
   if (mLabel) mLabel.textContent = FONT_NAMES[sizeClass] || '大字';
 
-  try { localStorage.setItem('guiren_v2_font', sizeClass); } catch (e) {}
+  try { localStorage.setItem('guiren_v3_font', sizeClass); } catch (e) {}
 }
 
 function cycleFontSize() {
@@ -157,10 +164,10 @@ function cycleFontSize() {
   showToast('字體已切換：' + FONT_NAMES[next]);
 }
 
-/* === 紅綠燈步驟狀態儲存（todo / doing / done） === */
+/* === 紅綠燈步驟狀態（todo / doing / done） === */
 function getStepStatuses() {
   try {
-    var raw = localStorage.getItem('guiren_v2_steps');
+    var raw = localStorage.getItem('guiren_v3_steps');
     return raw ? JSON.parse(raw) : {};
   } catch (e) { return {}; }
 }
@@ -173,9 +180,9 @@ function getStepStatus(stepId) {
 function setStepStatus(stepId, status) {
   var map = getStepStatuses();
   map[stepId] = status;
-  try { localStorage.setItem('guiren_v2_steps', JSON.stringify(map)); } catch (e) {}
+  try { localStorage.setItem('guiren_v3_steps', JSON.stringify(map)); } catch (e) {}
   var labelMap = { todo: '🔴 未開始', doing: '🟡 進行中', done: '🟢 已完成' };
-  showToast('第 ' + stepId + ' 關已設為 ' + labelMap[status]);
+  showToast('步驟 ' + stepId + ' 已設為 ' + labelMap[status]);
   if (typeof window.onGuirenStateChange === 'function') window.onGuirenStateChange();
 }
 
@@ -186,17 +193,17 @@ function cycleStepStatus(stepId) {
 }
 
 function resetStepStatuses() {
-  if (confirm('確定要將 6 關紅綠燈狀態全部重設為「未開始」嗎？')) {
-    try { localStorage.removeItem('guiren_v2_steps'); } catch (e) {}
+  if (confirm('確定要將 6 項使照步驟燈號全部重設為「未開始」嗎？')) {
+    try { localStorage.removeItem('guiren_v3_steps'); } catch (e) {}
     if (typeof window.onGuirenStateChange === 'function') window.onGuirenStateChange();
-    showToast('已重設全部關卡狀態');
+    showToast('已重設全部步驟燈號');
   }
 }
 
-/* === 13 項文件核對表儲存 === */
+/* === 12 項送件必備清單狀態 === */
 function getChecklistMap() {
   try {
-    var raw = localStorage.getItem('guiren_v2_checklist');
+    var raw = localStorage.getItem('guiren_v3_checklist');
     return raw ? JSON.parse(raw) : {};
   } catch (e) { return {}; }
 }
@@ -204,13 +211,13 @@ function getChecklistMap() {
 function setChecklistItem(id, checked) {
   var map = getChecklistMap();
   map[id] = Boolean(checked);
-  try { localStorage.setItem('guiren_v2_checklist', JSON.stringify(map)); } catch (e) {}
+  try { localStorage.setItem('guiren_v3_checklist', JSON.stringify(map)); } catch (e) {}
   if (typeof window.onGuirenStateChange === 'function') window.onGuirenStateChange();
 }
 
 function resetChecklistMap() {
-  if (confirm('確定要清空 13 項文件核對表的打勾紀錄嗎？')) {
-    try { localStorage.removeItem('guiren_v2_checklist'); } catch (e) {}
+  if (confirm('確定要清空 12 項必備文件的打勾紀錄嗎？')) {
+    try { localStorage.removeItem('guiren_v3_checklist'); } catch (e) {}
     if (typeof window.onGuirenStateChange === 'function') window.onGuirenStateChange();
     showToast('已清空文件核對紀錄');
   }
@@ -225,7 +232,7 @@ function getChecklistStats() {
   return { done: done, total: window.GUIREN_CHECKLIST.length };
 }
 
-/* === 公寓大廈公共基金分段累進試算機（施行細則第5條） === */
+/* === 公寓大廈公共基金自動試算機（施行細則第5條） === */
 function setFundCost(wan) {
   var input = document.getElementById('fundCostInput');
   if (input) {
@@ -281,22 +288,26 @@ function calcPublicFund() {
 function copyLineSummary() {
   var iconMap = { todo: '🔴 未開始', doing: '🟡 進行中', done: '🟢 已完成' };
   var doneSteps = 0;
-  var lines = ['【臺南歸仁區 6 樓華廈（簡易消防）使照進度】'];
+  var lines = [
+    '【歸仁區 6 樓華廈（簡易消防）使照申請進度】',
+    '✅ 已達起點：結構外觀／室內公設／戶內電箱配線完成',
+    '────────────'
+  ];
 
   window.GUIREN_STEPS.forEach(function (s) {
     var st = getStepStatus(s.id);
     if (st === 'done') doneSteps++;
-    lines.push(iconMap[st] + '｜第' + s.id + '關 ' + s.shortTitle);
+    lines.push(iconMap[st] + '｜' + s.id + '. ' + s.shortTitle);
   });
 
   var chk = getChecklistStats();
   lines.push('────────────');
-  lines.push('關卡完成：' + doneSteps + ' / 6 關｜文件備齊：' + chk.done + ' / ' + chk.total + ' 項');
+  lines.push('使照流程：' + doneSteps + ' / 6 步｜應備文件：' + chk.done + ' / ' + chk.total + ' 項');
   var text = lines.join('\n');
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(function () {
-      showToast('✅ 已複製紅綠燈進度！可直接貼上 LINE');
+      showToast('✅ 已複製進度摘要！可直接貼上 LINE');
     }).catch(function () { fallbackCopy(text); });
   } else {
     fallbackCopy(text);
@@ -313,7 +324,7 @@ function fallbackCopy(text) {
   ta.select();
   try {
     document.execCommand('copy');
-    showToast('✅ 已複製紅綠燈進度！可直接貼上 LINE');
+    showToast('✅ 已複製進度摘要！可直接貼上 LINE');
   } catch (e) {
     alert(text);
   }
@@ -327,7 +338,7 @@ function updateSpeakUI(active) {
   var mLabel = document.getElementById('mSpeakLabel');
   if (btn) {
     btn.classList.toggle('speaking', active);
-    btn.textContent = active ? '⏹️ 停止唸讀' : '🔊 語音唸流程';
+    btn.textContent = active ? '⏹️ 停止唸讀' : '🔊 語音唸重點';
   }
   if (mBtn) mBtn.classList.toggle('speaking', active);
   if (mLabel) mLabel.textContent = active ? '點此停止' : '語音播報';
@@ -347,7 +358,7 @@ function speakText(text, onEnd) {
   window.speechSynthesis.cancel();
   var u = new SpeechSynthesisUtterance(text);
   u.lang = 'zh-TW';
-  u.rate = 0.92;
+  u.rate = 0.94;
   if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
   window.speechSynthesis.speak(u);
 }
@@ -356,10 +367,10 @@ function speakStepById(stepId) {
   stopSpeech();
   var s = window.GUIREN_STEPS.find(function (x) { return x.id === stepId; });
   if (!s) return;
-  var msg = '第 ' + s.id + ' 關，' + s.fullTitle + '，預估 ' + s.days + '，負責單位：' + s.owner + '。' +
-    s.points.join('。') + '。老闆盯重點：' + s.bossNote;
+  var msg = '步驟 ' + s.id + '，' + s.fullTitle + '，時間 ' + s.days + '，負責：' + s.owner + '。' +
+    s.points.join('。') + '。提醒：' + s.bossNote;
   speakText(msg);
-  showToast('🔊 正在唸第 ' + stepId + ' 關...');
+  showToast('🔊 正在唸步驟 ' + stepId + '...');
 }
 
 function toggleSpeakAll() {
@@ -371,11 +382,7 @@ function toggleSpeakAll() {
   isSpeakingAll = true;
   updateSpeakUI(true);
 
-  var script = '臺南市歸仁區 6 樓華廈簡易消防使用執照申請總覽。預估總工期一個半月到三個月，三大必過關卡為簡易消防查驗、電梯許可證，以及多戶華廈強制繳交市府公庫的公寓大廈公共基金。歸仁區案件統一送安平永華市政中心，免跑新營。提醒老闆，第二關編門牌、第三關消防報驗與第四關電梯管線可同步進行最省時間。';
-  window.GUIREN_STEPS.forEach(function (s) {
-    script += '第 ' + s.id + ' 關，' + s.shortTitle + '，' + s.brief + '。老闆注意：' + s.bossNote + '。';
-  });
-
+  var script = '臺南歸仁區 6 樓華廈簡易消防，建商使照申請精簡指引。目前結構外觀、室內公共空間裝修與住戶電箱配線皆已完成，現在立刻四線並行最省時間：第一編門牌、第二簡易消防報消防局查驗、第三電梯報檢拿許可證、第四五大管線查驗與外部收尾。四線齊備後，第五步建商先繳交公寓大廈公共基金至市府公庫拿證明，由建築師送安平永華中心工務局會勘領使照。第六步領照後去歸仁地政辦保存登記、轉永久水電與交屋。';
   speakText(script, function () {
     isSpeakingAll = false;
     updateSpeakUI(false);
@@ -384,7 +391,7 @@ function toggleSpeakAll() {
 
 function initCommon() {
   var savedFont = 'font-large';
-  try { savedFont = localStorage.getItem('guiren_v2_font') || 'font-large'; } catch (e) {}
+  try { savedFont = localStorage.getItem('guiren_v3_font') || 'font-large'; } catch (e) {}
   setFontSize(savedFont);
   calcPublicFund();
 }

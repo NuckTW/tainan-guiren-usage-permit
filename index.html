@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=yes" />
-  <title>臺南歸仁區 6樓華廈（簡易消防）使照流程圖海報版</title>
+  <title>建商專用｜臺南歸仁區 6樓華廈（簡易消防）使照精簡總覽</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,10 +13,10 @@
   <header class="top-nav" role="banner">
     <div class="top-nav-inner">
       <div class="brand-wrap">
-        <span class="brand-title">🏗️ 臺南歸仁區 6 樓華廈（簡易消防）使照申請</span>
+        <span class="brand-title">🏗️ 建商使照速查｜臺南歸仁區 6 樓華廈（簡易消防）</span>
         <nav class="mode-switch" aria-label="切換介面版本">
-          <a class="mode-link active" href="./index.html">🗺️ 流程圖海報版</a>
-          <a class="mode-link" href="./tracker.html">✅ 進度控管版</a>
+          <a class="mode-link active" href="./index.html">🗺️ 精簡流程總覽</a>
+          <a class="mode-link" href="./tracker.html">✅ 逐項控管看板</a>
         </nav>
       </div>
       <div class="toolbar-group">
@@ -25,147 +25,152 @@
           <button type="button" class="tool-btn active" data-size="font-large" onclick="setFontSize('font-large')">大字</button>
           <button type="button" class="tool-btn" data-size="font-xlarge" onclick="setFontSize('font-xlarge')">特大字</button>
         </div>
-        <button type="button" id="btnSpeakAll" class="tool-btn tool-btn-speak" onclick="toggleSpeakAll()">🔊 語音唸流程</button>
+        <button type="button" id="btnSpeakAll" class="tool-btn tool-btn-speak" onclick="toggleSpeakAll()">🔊 語音唸重點</button>
         <button type="button" class="tool-btn tool-btn-copy" onclick="copyLineSummary()">💬 複製貼LINE</button>
-        <button type="button" class="tool-btn" onclick="window.print()">🖨️ 列印簡報</button>
+        <button type="button" class="tool-btn" onclick="window.print()">🖨️ 列印總表</button>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
 
-    <!-- 精簡表頭總覽帶 -->
-    <section class="summary-banner">
-      <div class="banner-title-area">
-        <h1>歸仁區 6 樓華廈「請領使用執照」一頁式工程總表</h1>
-        <p>點下方流程圖任一關卡可看細部重點與切換紅綠燈狀態；要逐項勾選文件請點上方「✅ 進度控管版」。</p>
+    <!-- 目前進度定位條（對應建商現況） -->
+    <section class="milestone-strip" aria-label="目前完工起點">
+      <div class="milestone-done-list">
+        <span class="pill pill-green">🟢 目前已完成</span>
+        <span>✔ 結構體外觀裝修完成</span>
+        <span>✔ 室內公共空間裝修完成</span>
+        <span>✔ 住戶內電箱配線完成</span>
       </div>
-      <div class="kpi-chips">
-        <div class="kpi-chip">
-          <small>⏱️ 預估總時間</small>
-          <strong>約 1.5 ～ 3 個月</strong>
-        </div>
-        <div class="kpi-chip kpi-red">
-          <small>🔴 必過三大關鍵</small>
-          <strong>簡易消防・電梯・公共基金</strong>
-        </div>
-        <div class="kpi-chip kpi-green">
-          <small>🟢 歸仁受理窗口</small>
-          <strong>安平「永華中心」免跑新營</strong>
-        </div>
+      <div class="milestone-next">
+        ➔ 下一步：4 線並行拿證 → 繳公共基金送永華中心 → 領使照（預估 1.5～2.5 個月）
       </div>
     </section>
 
-    <!-- 上半部：視覺化橫向流程圖（1 → [2∥3∥4 並行省時] → 5 → 6） -->
-    <section class="poster-flow-card" aria-label="使照申請橫向流程圖">
+    <!-- 上半部：視覺化橫向流程圖（[1∥2∥3∥4 立刻同步] → 5 → 6） -->
+    <section class="poster-flow-card" aria-label="使照申請精簡流程圖">
       <div class="flow-header">
-        <h2>🗺️ 6 大關卡橫向流程圖（點卡片看詳情，點紅綠燈切狀態）</h2>
+        <h2>🗺️ 從目前進度到領使照：6 步驟精簡流程圖（點卡片看重點・點燈號改進度）</h2>
         <div class="flow-legend">
           <span class="pill pill-red"><span class="dot dot-red"></span>未開始 / 必過關</span>
-          <span class="pill pill-amber"><span class="dot dot-amber"></span>進行中 / 可並行省時</span>
+          <span class="pill pill-amber"><span class="dot dot-amber"></span>進行中 / 可並行</span>
           <span class="pill pill-green"><span class="dot dot-green"></span>已完成</span>
-          <span class="pill pill-dark" id="posterStepSummary">完成 0 / 6 關</span>
+          <span class="pill pill-dark" id="posterStepSummary">完成 0 / 6 步</span>
         </div>
       </div>
 
-      <div class="flowchart-track" id="flowchartTrack">
-        <!-- 由 JS 渲染 1 → [2 ∥ 3 ∥ 4] → 5 → 6 -->
-      </div>
+      <div class="flowchart-track" id="flowchartTrack"></div>
 
-      <!-- 點選單一關卡的即時詳情橫條 -->
+      <!-- 點選單一步驟的精簡詳情橫條 -->
       <div class="node-detail-bar" id="nodeDetailBar" aria-live="polite">
         <div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <strong id="detailTitle" style="font-size:1rem;">第 3 關｜★ 核心關卡：簡易消防報驗 ＆ 消防局查驗</strong>
-            <span class="pill pill-gray" id="detailMeta">約 10 工作天｜消防承商主導</span>
+            <strong id="detailTitle" style="font-size:0.98rem;"></strong>
+            <span class="pill pill-gray" id="detailMeta"></span>
           </div>
           <ul class="detail-points" id="detailPoints"></ul>
         </div>
         <div class="detail-boss">
-          <strong>💼 老闆盯重點</strong>
+          <strong>💼 建商必盯重點</strong>
           <span id="detailBoss"></span>
         </div>
         <div class="detail-controls">
           <div class="traffic-group" id="detailTraffic"></div>
-          <button type="button" class="btn-outline" id="detailSpeakBtn">🔊 唸這關重點</button>
+          <button type="button" class="btn-outline" id="detailSpeakBtn">🔊 唸這步重點</button>
         </div>
       </div>
     </section>
 
-    <!-- 下半部：超濃縮 3 欄海報總表（一屏掃完：公共基金試算｜簡易消防＆6地雷｜歸仁電話簿） -->
+    <!-- 下半部：3 欄極簡總覽（一屏看完：12 項必備清單｜公共基金試算＋紅燈提醒｜歸仁電話簿） -->
     <section class="poster-bottom-grid">
 
-      <!-- 欄 1：公寓大廈公共基金 ＋ 自動試算機 -->
+      <!-- 欄 1：申請使照要準備哪些東西（12 項分單位一目了然，可直接勾選！） -->
+      <article class="card card-black">
+        <div class="card-head">
+          <h2>✅ 申請使照必備清單（12 項・可直接打勾）</h2>
+          <span class="pill pill-green" id="posterCheckBadge">已備 0/12</span>
+        </div>
+
+        <div class="compact-doc-group">
+          <div class="compact-doc-head red">🔴 建商（起造人）備妥（3 項）</div>
+          <div id="posterChkDev"></div>
+        </div>
+
+        <div class="compact-doc-group">
+          <div class="compact-doc-head red">🔴 消防 ＆ 電梯廠商交出（2 項必過證明）</div>
+          <div id="posterChkSpecial"></div>
+        </div>
+
+        <div class="compact-doc-group">
+          <div class="compact-doc-head amber">🟡 營造廠 ＆ 水電交出（4 項）</div>
+          <div id="posterChkBuilder"></div>
+        </div>
+
+        <div class="compact-doc-group" style="margin-bottom:0;">
+          <div class="compact-doc-head green">🟢 建築師事務所彙整（3 項）</div>
+          <div id="posterChkArch"></div>
+        </div>
+      </article>
+
+      <!-- 欄 2：公共基金自動試算 ＋ 簡易消防 ＆ 卡關紅燈 -->
       <article class="card card-amber">
         <div class="card-head">
-          <h2>💰 必備：公寓大廈公共基金（公庫代收）</h2>
-          <span class="pill pill-red">沒繳不能領照</span>
+          <h2>💰 必繳：公寓大廈公共基金（公庫代收）</h2>
+          <span class="pill pill-red">沒繳不發使照</span>
         </div>
+
         <div class="fund-rules-mini">
           <div class="rule-tag-box red">
-            <strong>🔴 多戶華廈（絕大多數）</strong>
-            屬公寓大廈，領照前<strong>強制先繳公庫</strong>並附證明。
+            <strong>🔴 多戶銷售華廈（必繳）</strong>
+            依建照工程造價累進繳入市府公庫並附證明。
           </div>
           <div class="rule-tag-box green">
-            <strong>🟢 整棟單一產權（例外）</strong>
-            無分戶產權（自住／總部／整棟出租）免提列。
+            <strong>🟢 單一產權整棟（免繳）</strong>
+            完全無分戶產權（自住／整棟出租）免提列。
           </div>
         </div>
+
         <div class="calc-presets">
           <button type="button" class="preset-btn" onclick="setFundCost(1500)">1,500萬</button>
           <button type="button" class="preset-btn" onclick="setFundCost(2500)">2,500萬</button>
           <button type="button" class="preset-btn" onclick="setFundCost(4000)">4,000萬</button>
           <button type="button" class="preset-btn" onclick="setFundCost(6000)">6,000萬</button>
         </div>
+
         <div class="calc-input-row">
-          <label for="fundCostInput" style="font-weight:900; font-size:0.86rem; white-space:nowrap;">建照工程造價：</label>
+          <label for="fundCostInput" style="font-weight:900; font-size:0.84rem; white-space:nowrap;">建照工程造價：</label>
           <input type="number" id="fundCostInput" min="0" step="10" value="2500" oninput="calcPublicFund()" />
-          <span style="font-weight:900; font-size:0.86rem;">萬元</span>
+          <span style="font-weight:900; font-size:0.84rem;">萬元</span>
         </div>
+
         <div class="calc-output" aria-live="polite">
           <div class="calc-total" id="fundTotalText">應繳公共基金：425,000 元</div>
           <ul class="calc-breakdown" id="fundBreakdown"></ul>
         </div>
-        <div class="rate-mini-strip">
-          <span>法源：公寓大廈條例§18、施行細則§5、臺南使照要點第3點第14款</span>
-          <span>累進：≤1千萬 2%｜1千萬~1億 1.5%｜1~10億 0.5%｜&gt;10億 0.3%</span>
+        <div class="rate-mini-strip" style="margin-bottom:10px;">
+          <span>法源：公寓大廈條例§18、施行細則§5、臺南使照要點第3點第14款（≤1千萬2%｜1千萬~1億1.5%｜1~10億0.5%｜&gt;10億0.3%）</span>
+        </div>
+
+        <div class="rule-tag-box red" style="font-size:0.81rem;">
+          <strong>🚨 現階段最易卡關 4 大提醒：</strong>
+          <div>1. <strong>簡易消防 6 項確認：</strong>滅火器、火警總機偵煙、緊急照明、出口標示燈、緩降機、防火門自動閉合。</div>
+          <div>2. <strong>公設已裝修完：</strong>梯間嚴禁堆建材雜物，以免消防現場開缺失。</div>
+          <div>3. <strong>外部環境復原：</strong>圍籬拆清、門口破損道路水溝修補、植栽停車格照圖完成。</div>
+          <div>4. <strong>領照前禁二工：</strong>切勿先做陽台外推或頂樓加蓋，會勘拍到直接退件。</div>
         </div>
       </article>
 
-      <!-- 欄 2：簡易消防 6 項 ＋ 6 大退件地雷 -->
-      <article class="card card-red">
-        <div class="card-head">
-          <h2>🧯 簡易消防 6 項 ＆ 🚨 6 大退件地雷</h2>
-          <span class="pill pill-red">紅燈警戒區</span>
-        </div>
-        <div class="mini-fire-grid">
-          <div class="mini-fire-item"><strong>1. 滅火器</strong>壓力在綠區、標章有效</div>
-          <div class="mini-fire-item"><strong>2. 火警警報</strong>總機無故障、警鈴會響</div>
-          <div class="mini-fire-item"><strong>3. 緊急照明燈</strong>斷電會自動亮、蓄電正常</div>
-          <div class="mini-fire-item"><strong>4. 方向標示燈</strong>綠燈常亮、箭頭沒裝反</div>
-          <div class="mini-fire-item"><strong>5. 緩降機</strong>固定牢靠、降落處無阻擋</div>
-          <div class="mini-fire-item"><strong>6. 防火安全門</strong>自動閉合不上鎖、梯間淨空</div>
-        </div>
-        <div style="font-size:0.86rem; font-weight:900; color:var(--red-dark); margin:6px 0 4px;">🚨 最常拖延 1 個月以上的 6 大地雷：</div>
-        <ol class="danger-compact">
-          <li><strong>提早做二工／違建：</strong>陽台外推、頂樓加蓋直接退件。</li>
-          <li><strong>梯間堆料／卡安全門：</strong>消防查驗直接開缺失重驗。</li>
-          <li><strong>漏繳公共基金公庫款：</strong>多戶華廈沒繳款證明不發照。</li>
-          <li><strong>門口道路水溝壓壞未修：</strong>會勘或鄰居檢舉必卡關。</li>
-          <li><strong>消防與電梯未同步報檢：</strong>等收尾才排隊浪費 3 週。</li>
-          <li><strong>文件漏章少報告：</strong>空污費、氯離子／抗壓報告缺漏。</li>
-        </ol>
-      </article>
-
-      <!-- 欄 3：歸仁機關電話簿 ＋ 前往文件清單 -->
+      <!-- 欄 3：歸仁區承辦機關電話簿 -->
       <article class="card card-black">
         <div class="card-head">
-          <h2>📞 歸仁機關電話簿（點撥）</h2>
-          <span class="pill pill-green" id="posterCheckBadge">文件 0/13</span>
+          <h2>📞 歸仁區承辦機關（手機點撥）</h2>
+          <span class="pill pill-green">安平永華受理</span>
         </div>
+
         <div class="rule-tag-box green" style="margin-bottom:8px; font-size:0.8rem;">
-          <strong>🟢 歸仁順路提醒：</strong>地政(1203)、戶政(1205)、消防隊(1207)就在「中正南路一段」相鄰隔壁！
+          <strong>🟢 歸仁順路提醒：</strong>地政(1203)、戶政(1205)、消防隊(1207)就在「中正南路一段」相連隔壁！使照送安平「永華中心」，免跑新營。
         </div>
+
         <div class="phone-list">
           <div class="phone-row">
             <div class="phone-info">
@@ -203,22 +208,23 @@
             <a class="tel-link" href="tel:063308377">06-330-8377</a>
           </div>
         </div>
+
         <div style="margin-top:10px; text-align:center;">
-          <a class="mode-link active" href="./tracker.html" style="display:block; border:2px solid var(--ink); padding:9px;">✅ 前往「進度控管版」勾選 13 項送件文件 →</a>
+          <a class="mode-link active" href="./tracker.html" style="display:block; border:2px solid var(--ink); padding:9px;">✅ 切換「逐項控管看板」追蹤各包商進度 →</a>
         </div>
       </article>
     </section>
 
     <footer class="footer-note">
-      臺南市歸仁區 6 樓華廈（簡易消防）使用執照申請一頁式總表｜實際書件版次與規定以臺南市政府工務局、消防局最新公告及本案建築師確認為準。
+      臺南市歸仁區 6 樓華廈（簡易消防）建商使照申請精簡指南｜實際書件版次與查驗細項以臺南市政府工務局、消防局最新公告及本案建築師確認為準。
     </footer>
   </main>
 
   <!-- 手機底部快捷列 -->
   <nav class="mobile-bottom-bar" aria-label="手機快捷列">
-    <a class="m-btn" href="./tracker.html"><span>✅ 控管版</span><small>去勾文件</small></a>
+    <a class="m-btn" href="./tracker.html"><span>✅ 控管版</span><small>逐項追蹤</small></a>
     <button type="button" class="m-btn" onclick="cycleFontSize()"><span>🔍 字體</span><small id="mFontLabel">大字</small></button>
-    <button type="button" id="mBtnSpeak" class="m-btn amber" onclick="toggleSpeakAll()"><span>🔊 唸流程</span><small id="mSpeakLabel">語音播報</small></button>
+    <button type="button" id="mBtnSpeak" class="m-btn amber" onclick="toggleSpeakAll()"><span>🔊 唸重點</span><small id="mSpeakLabel">語音播報</small></button>
     <button type="button" class="m-btn green" onclick="copyLineSummary()"><span>💬 貼LINE</span><small>複製進度</small></button>
   </nav>
 
@@ -226,7 +232,7 @@
 
   <script src="./shared.js"></script>
   <script>
-    var selectedStepId = 3; // 預設聚焦最核心的「第3關：簡易消防」
+    var selectedStepId = 2; // 預設聚焦「步驟2：簡易消防查驗」
 
     function statusBadgeHtml(st) {
       if (st === 'done') return '<span class="pill pill-green"><span class="dot dot-green"></span>已完成</span>';
@@ -244,7 +250,7 @@
               '<span class="node-num">' + s.id + '</span>' +
               '<span onclick="event.stopPropagation(); cycleStepStatus(' + s.id + ');" title="點擊切換紅綠燈狀態">' + statusBadgeHtml(st) + '</span>' +
             '</div>' +
-            '<div class="node-title" style="margin-top:6px;">' + (s.critical ? '★ ' : '') + s.shortTitle + '</div>' +
+            '<div class="node-title" style="margin-top:6px;">' + s.shortTitle + '</div>' +
             '<div class="node-sub">' + s.brief + '</div>' +
           '</div>' +
           '<div class="node-foot">' +
@@ -258,27 +264,25 @@
     function renderFlowchart() {
       var track = document.getElementById('flowchartTrack');
       if (!track) return;
-      var steps = window.GUIREN_STEPS;
-      var s1 = steps[0], s2 = steps[1], s3 = steps[2], s4 = steps[3], s5 = steps[4], s6 = steps[5];
+      var s = window.GUIREN_STEPS;
 
       track.innerHTML =
-        buildNodeHtml(s1) +
-        '<div class="flow-arrow">➔</div>' +
         '<div class="parallel-zone">' +
           '<div class="parallel-banner">' +
-            '<span>⚡ 黃燈加速區：第 2・3・4 關可「同時進行」最省 3～4 週！</span>' +
-            '<span>平行跑件</span>' +
+            '<span>⚡ 階段 1｜現在立刻「4 線同步啟動」（省 3～4 週，約 2～3 週拿齊前置證明）</span>' +
+            '<span>並行跑件</span>' +
           '</div>' +
           '<div class="parallel-nodes">' +
-            buildNodeHtml(s2) + buildNodeHtml(s3) + buildNodeHtml(s4) +
+            buildNodeHtml(s[0]) + buildNodeHtml(s[1]) + buildNodeHtml(s[2]) + buildNodeHtml(s[3]) +
           '</div>' +
         '</div>' +
         '<div class="flow-arrow">➔</div>' +
-        buildNodeHtml(s5) +
+        buildNodeHtml(s[4]) +
         '<div class="flow-arrow">➔</div>' +
-        buildNodeHtml(s6);
+        buildNodeHtml(s[5]);
 
       renderSelectedDetail();
+      renderPosterChecklist();
       renderSummaryBadges();
     }
 
@@ -292,8 +296,8 @@
       if (!s) return;
       var st = getStepStatus(s.id);
 
-      document.getElementById('detailTitle').textContent = '第 ' + s.id + ' 關｜' + s.fullTitle;
-      document.getElementById('detailMeta').textContent = s.days + '｜負責：' + s.owner;
+      document.getElementById('detailTitle').textContent = '步驟 ' + s.id + '｜' + s.fullTitle;
+      document.getElementById('detailMeta').textContent = s.phase + '｜' + s.days + '｜負責：' + s.owner;
       document.getElementById('detailPoints').innerHTML = s.points.map(function (pt) {
         return '<li>' + pt + '</li>';
       }).join('');
@@ -307,17 +311,36 @@
       document.getElementById('detailSpeakBtn').onclick = function () { speakStepById(s.id); };
     }
 
+    function renderPosterChecklist() {
+      var map = getChecklistMap();
+      var buckets = { dev: '', special: '', builder: '', arch: '' };
+
+      window.GUIREN_CHECKLIST.forEach(function (item) {
+        var checked = Boolean(map[item.id]);
+        buckets[item.group] +=
+          '<label class="compact-check-item ' + (checked ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="setChecklistItem(\'' + item.id + '\', this.checked)" />' +
+            '<span>' + (item.critical ? '<strong style="color:var(--red-dark);">[必過] </strong>' : '') + item.text + '</span>' +
+          '</label>';
+      });
+
+      document.getElementById('posterChkDev').innerHTML = buckets.dev;
+      document.getElementById('posterChkSpecial').innerHTML = buckets.special;
+      document.getElementById('posterChkBuilder').innerHTML = buckets.builder;
+      document.getElementById('posterChkArch').innerHTML = buckets.arch;
+    }
+
     function renderSummaryBadges() {
       var doneCount = 0;
       window.GUIREN_STEPS.forEach(function (s) {
         if (getStepStatus(s.id) === 'done') doneCount++;
       });
       var stepBadge = document.getElementById('posterStepSummary');
-      if (stepBadge) stepBadge.textContent = '已完成 ' + doneCount + ' / 6 關';
+      if (stepBadge) stepBadge.textContent = '已完成 ' + doneCount + ' / 6 步';
 
       var chk = getChecklistStats();
       var chkBadge = document.getElementById('posterCheckBadge');
-      if (chkBadge) chkBadge.textContent = '文件 ' + chk.done + '/' + chk.total;
+      if (chkBadge) chkBadge.textContent = '已備 ' + chk.done + '/' + chk.total;
     }
 
     window.onGuirenStateChange = function () {
