@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=yes" />
+  <title>臺南歸仁區 6樓華廈（簡易消防）使照互動進度控管版</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- 頂部導覽與雙介面切換列 -->
+  <header class="top-nav" role="banner">
+    <div class="top-nav-inner">
+      <div class="brand-wrap">
+        <span class="brand-title">🏗️ 臺南歸仁區 6 樓華廈（簡易消防）使照申請</span>
+        <nav class="mode-switch" aria-label="切換介面版本">
+          <a class="mode-link" href="./index.html">🗺️ 流程圖海報版</a>
+          <a class="mode-link active" href="./tracker.html">✅ 進度控管版</a>
+        </nav>
+      </div>
+      <div class="toolbar-group">
+        <div class="font-group" aria-label="調整字體大小">
+          <button type="button" class="tool-btn" data-size="font-normal" onclick="setFontSize('font-normal')">標準</button>
+          <button type="button" class="tool-btn active" data-size="font-large" onclick="setFontSize('font-large')">大字</button>
+          <button type="button" class="tool-btn" data-size="font-xlarge" onclick="setFontSize('font-xlarge')">特大字</button>
+        </div>
+        <button type="button" id="btnSpeakAll" class="tool-btn tool-btn-speak" onclick="toggleSpeakAll()">🔊 語音唸流程</button>
+        <button type="button" class="tool-btn tool-btn-copy" onclick="copyLineSummary()">💬 複製貼LINE</button>
+        <button type="button" class="tool-btn" onclick="window.print()">🖨️ 列印控管表</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- 紅綠燈即時統計看板（4 格一目了然） -->
+    <section class="tracker-top-stats" aria-live="polite">
+      <div class="stat-card s-red">
+        <div>
+          <div class="stat-label">🔴 尚未開始</div>
+          <div class="stat-num" id="statTodo">6 關</div>
+        </div>
+        <span class="pill pill-red">待啟動</span>
+      </div>
+      <div class="stat-card s-amber">
+        <div>
+          <div class="stat-label">🟡 進行中（跑件中）</div>
+          <div class="stat-num" id="statDoing">0 關</div>
+        </div>
+        <span class="pill pill-amber">追蹤中</span>
+      </div>
+      <div class="stat-card s-green">
+        <div>
+          <div class="stat-label">🟢 已過關完成</div>
+          <div class="stat-num" id="statDone">0 / 6 關</div>
+        </div>
+        <span class="pill pill-green">已過關</span>
+      </div>
+      <div class="stat-card s-black">
+        <div>
+          <div class="stat-label">✅ 送件文件齊備</div>
+          <div class="stat-num" id="statCheck">0 / 13 項</div>
+        </div>
+        <span class="pill pill-dark" id="statCheckPct">0%</span>
+      </div>
+    </section>
+
+    <!-- 主控管雙欄作戰看板 -->
+    <section class="tracker-cockpit">
+
+      <!-- 左欄：6 關紅綠燈狀態控管 -->
+      <div class="card card-black">
+        <div class="card-head">
+          <h2>🚦 6 大關卡紅綠燈控管（點按鈕即改燈號）</h2>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-outline" id="btnToggleExpand" onclick="toggleAllDetails()">展開全部細節</button>
+            <button type="button" class="btn-outline" onclick="resetStepStatuses()">重設燈號</button>
+          </div>
+        </div>
+        <div class="rule-tag-box" style="margin-bottom:10px; background:var(--amber-bg); border-color:var(--amber-border); font-size:0.82rem;">
+          <strong>⚡ 並行省時：</strong>第 2 關（編門牌）、第 3 關（簡易消防）、第 4 關（電梯與五大管線）建議同時設為「🟡 進行中」同步跑件！
+        </div>
+        <div class="step-row-list" id="trackerStepsList"></div>
+      </div>
+
+      <!-- 右欄：3 合 1 控管工具（文件清單 / 公共基金試算 / 電話簿與地雷） -->
+      <div class="card card-black">
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab-btn active" data-sub="sub-check" onclick="switchSubTab('sub-check')">✅ 13項文件清單</button>
+          <button type="button" class="sub-tab-btn" data-sub="sub-fund" onclick="switchSubTab('sub-fund')">💰 公共基金試算</button>
+          <button type="button" class="sub-tab-btn" data-sub="sub-phone" onclick="switchSubTab('sub-phone')">📞 電話 ＆ 地雷</button>
+        </div>
+
+        <!-- 子分頁 1：13 項送件文件核對 -->
+        <div id="sub-check" class="sub-panel active">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:0.86rem; font-weight:800; color:var(--ink-muted);">送件永華中心前，確認以下 13 項全部收齊：</span>
+            <button type="button" class="btn-outline" onclick="resetChecklistMap()">清空打勾</button>
+          </div>
+          <div class="check-group-title">👷 營造廠／協力商要交出來的（6 項）</div>
+          <div id="chkBuilderList"></div>
+
+          <div class="check-group-title">📐 建築師／起造人要備妥的（7 項）</div>
+          <div id="chkArchList"></div>
+        </div>
+
+        <!-- 子分頁 2：公共基金自動試算機 -->
+        <div id="sub-fund" class="sub-panel">
+          <div class="fund-rules-mini">
+            <div class="rule-tag-box red">
+              <strong>🔴 多戶華廈（絕大多數）</strong>
+              請領使照強制先繳市府公庫並附繳款證明，沒繳不發照。
+            </div>
+            <div class="rule-tag-box green">
+              <strong>🟢 整棟單一產權（例外）</strong>
+              完全無分戶產權（自住／企業總部／整棟出租）免提列。
+            </div>
+          </div>
+
+          <div class="calc-presets">
+            <button type="button" class="preset-btn" onclick="setFundCost(1500)">1,500萬</button>
+            <button type="button" class="preset-btn" onclick="setFundCost(2500)">2,500萬</button>
+            <button type="button" class="preset-btn" onclick="setFundCost(4000)">4,000萬</button>
+            <button type="button" class="preset-btn" onclick="setFundCost(6000)">6,000萬</button>
+            <button type="button" class="preset-btn" onclick="setFundCost(8000)">8,000萬</button>
+          </div>
+
+          <div class="calc-input-row">
+            <label for="fundCostInput" style="font-weight:900; font-size:0.88rem; white-space:nowrap;">建照工程造價：</label>
+            <input type="number" id="fundCostInput" min="0" step="10" value="2500" oninput="calcPublicFund()" />
+            <span style="font-weight:900; font-size:0.88rem;">萬元</span>
+          </div>
+
+          <div class="calc-output" aria-live="polite">
+            <div class="calc-total" id="fundTotalText">應繳公共基金：425,000 元</div>
+            <ul class="calc-breakdown" id="fundBreakdown"></ul>
+          </div>
+
+          <div class="rate-mini-strip" style="margin-top:10px;">
+            <span>依據：《公寓大廈管理條例》§18、施行細則§5、《臺南市政府工務局核發建築物使用執照執行要點》第3點第14款。</span>
+            <span>分段累進：1,000萬以下 2%｜逾1,000萬～1億 1.5%｜逾1億～10億 0.5%｜逾10億 0.3%。</span>
+            <span>交屋後成立管委會並完成公設點交，市府公庫即全數撥匯社區專戶。</span>
+          </div>
+        </div>
+
+        <!-- 子分頁 3：歸仁機關電話簿 ＋ 6 大地雷 -->
+        <div id="sub-phone" class="sub-panel">
+          <div class="rule-tag-box green" style="margin-bottom:8px; font-size:0.82rem;">
+            <strong>🟢 歸仁順路提醒：</strong>歸仁地政(1203)、戶政(1205)、消防隊(1207)在中正南路一段相鄰！使照送件請找安平「永華中心」免跑新營。
+          </div>
+          <div class="phone-list" style="margin-bottom:12px;">
+            <div class="phone-row">
+              <div class="phone-info">
+                <strong>臺南市工務局・建管科（永華中心）</strong>
+                <span>安平區永華路二段6號｜總機轉 1332</span>
+              </div>
+              <a class="tel-link" href="tel:062991111">06-299-1111</a>
+            </div>
+            <div class="phone-row">
+              <div class="phone-info">
+                <strong>臺南市消防局・災害預防科</strong>
+                <span>安平區永華路二段898號｜轉 2254</span>
+              </div>
+              <a class="tel-link" href="tel:062975119">06-297-5119</a>
+            </div>
+            <div class="phone-row">
+              <div class="phone-info">
+                <strong>消防局・歸仁中隊／分隊</strong>
+                <span>歸仁區中正南路一段1207號</span>
+              </div>
+              <a class="tel-link" href="tel:062304739">06-230-4739</a>
+            </div>
+            <div class="phone-row">
+              <div class="phone-info">
+                <strong>歸仁戶政事務所（門牌初編）</strong>
+                <span>歸仁區中正南路一段1205號</span>
+              </div>
+              <a class="tel-link" href="tel:062302756">06-230-2756</a>
+            </div>
+            <div class="phone-row">
+              <div class="phone-info">
+                <strong>歸仁地政事務所（保存登記）</strong>
+                <span>歸仁區中正南路一段1203號（中午不打烊）</span>
+              </div>
+              <a class="tel-link" href="tel:063308377">06-330-8377</a>
+            </div>
+          </div>
+
+          <div class="rule-tag-box red" style="font-size:0.82rem;">
+            <strong>🚨 6 大退件地雷（交辦現場避開）：</strong>
+            1. 拿照前偷做二工違建　2. 梯間堆料或卡防火門　3. 忘繳公寓大廈公共基金公庫款　4. 門口道路水溝壓壞未修　5. 消防電梯沒同步報檢　6. 空污費／氯離子／抗壓報告缺漏或漏章。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      臺南市歸仁區 6 樓華廈（簡易消防）使照互動控管版｜本頁勾選與紅綠燈狀態與「流程圖海報版」即時同步，僅存於您本機瀏覽器。
+    </footer>
+  </main>
+
+  <!-- 手機底部快捷列 -->
+  <nav class="mobile-bottom-bar" aria-label="手機快捷列">
+    <a class="m-btn" href="./index.html"><span>🗺️ 海報版</span><small>看流程圖</small></a>
+    <button type="button" class="m-btn" onclick="cycleFontSize()"><span>🔍 字體</span><small id="mFontLabel">大字</small></button>
+    <button type="button" id="mBtnSpeak" class="m-btn amber" onclick="toggleSpeakAll()"><span>🔊 唸流程</span><small id="mSpeakLabel">語音播報</small></button>
+    <button type="button" class="m-btn green" onclick="copyLineSummary()"><span>💬 貼LINE</span><small>複製進度</small></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./shared.js"></script>
+  <script>
+    var expandedMap = { 3: true, 5: true }; // 預設展開最重要的消防(3)與公共基金領照(5)
+    var allExpanded = false;
+
+    function switchSubTab(subId) {
+      document.querySelectorAll('.sub-panel').forEach(function (p) {
+        p.classList.toggle('active', p.id === subId);
+      });
+      document.querySelectorAll('.sub-tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-sub') === subId);
+      });
+    }
+
+    function toggleStepExpand(id) {
+      expandedMap[id] = !expandedMap[id];
+      renderTrackerSteps();
+    }
+
+    function toggleAllDetails() {
+      allExpanded = !allExpanded;
+      window.GUIREN_STEPS.forEach(function (s) { expandedMap[s.id] = allExpanded; });
+      var btn = document.getElementById('btnToggleExpand');
+      if (btn) btn.textContent = allExpanded ? '收合全部細節' : '展開全部細節';
+      renderTrackerSteps();
+    }
+
+    function renderTrackerSteps() {
+      var list = document.getElementById('trackerStepsList');
+      if (!list) return;
+
+      var todoC = 0, doingC = 0, doneC = 0;
+      var html = window.GUIREN_STEPS.map(function (s) {
+        var st = getStepStatus(s.id);
+        if (st === 'todo') todoC++;
+        else if (st === 'doing') doingC++;
+        else doneC++;
+
+        var isOpen = Boolean(expandedMap[s.id]);
+        var detailHtml = isOpen
+          ? '<div class="ts-details">' +
+              '<ul>' + s.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+              '<div class="ts-boss"><strong>💼 老闆盯重點：</strong>' + s.bossNote + '</div>' +
+            '</div>'
+          : '';
+
+        return (
+          '<article class="tracker-step status-' + st + '">' +
+            '<div class="ts-head">' +
+              '<div class="ts-title-wrap">' +
+                '<span class="node-num" style="background:' + (st === 'done' ? 'var(--green)' : (s.critical ? 'var(--red)' : 'var(--ink)')) + '">' + s.id + '</span>' +
+                '<span class="ts-title">' + s.fullTitle + '</span>' +
+              '</div>' +
+              '<div class="traffic-group">' +
+                '<button type="button" class="t-btn ' + (st === 'todo' ? 'active-todo' : '') + '" onclick="setStepStatus(' + s.id + ',\'todo\')">🔴 未開始</button>' +
+                '<button type="button" class="t-btn ' + (st === 'doing' ? 'active-doing' : '') + '" onclick="setStepStatus(' + s.id + ',\'doing\')">🟡 進行中</button>' +
+                '<button type="button" class="t-btn ' + (st === 'done' ? 'active-done' : '') + '" onclick="setStepStatus(' + s.id + ',\'done\')">🟢 已完成</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ts-meta">' +
+              '<span class="pill pill-gray">⏱️ ' + s.days + '</span>' +
+              '<span class="pill pill-gray">負責：' + s.owner + '</span>' +
+              (s.parallel ? '<span class="pill pill-amber">⚡ 可並行</span>' : '') +
+              '<button type="button" class="btn-outline" onclick="toggleStepExpand(' + s.id + ')">' + (isOpen ? '▲ 收起重點' : '▼ 看細項') + '</button>' +
+              '<button type="button" class="btn-outline" onclick="speakStepById(' + s.id + ')">🔊 唸</button>' +
+            '</div>' +
+            detailHtml +
+          '</article>'
+        );
+      }).join('');
+
+      list.innerHTML = html;
+
+      document.getElementById('statTodo').textContent = todoC + ' 關';
+      document.getElementById('statDoing').textContent = doingC + ' 關';
+      document.getElementById('statDone').textContent = doneC + ' / 6 關';
+    }
+
+    function renderChecklistUI() {
+      var map = getChecklistMap();
+      var bEl = document.getElementById('chkBuilderList');
+      var aEl = document.getElementById('chkArchList');
+      if (!bEl || !aEl) return;
+
+      var bHtml = '', aHtml = '';
+      window.GUIREN_CHECKLIST.forEach(function (item) {
+        var checked = Boolean(map[item.id]);
+        var row =
+          '<label class="check-item ' + (checked ? 'checked' : '') + '">' +
+            '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="setChecklistItem(\'' + item.id + '\', this.checked)" />' +
+            '<span>' + (item.critical ? '<strong style="color:var(--red-dark);">[必過] </strong>' : '') + item.text + '</span>' +
+          '</label>';
+        if (item.group === 'builder') bHtml += row;
+        else aHtml += row;
+      });
+
+      bEl.innerHTML = bHtml;
+      aEl.innerHTML = aHtml;
+
+      var stats = getChecklistStats();
+      var pct = Math.round((stats.done / stats.total) * 100);
+      document.getElementById('statCheck').textContent = stats.done + ' / ' + stats.total + ' 項';
+      document.getElementById('statCheckPct').textContent = pct + '%';
+    }
+
+    window.onGuirenStateChange = function () {
+      renderTrackerSteps();
+      renderChecklistUI();
+    };
+
+    initCommon();
+    renderTrackerSteps();
+    renderChecklistUI();
+  </script>
+</body>
+</html>
